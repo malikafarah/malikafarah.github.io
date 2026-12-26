@@ -1,4 +1,4 @@
-import { cat, planet } from "./art";
+import { cat, planetDark, planetLight } from "./art";
 import Reveal from "./reveal";
 import ThemeButton from "./theme-button";
 
@@ -128,8 +128,9 @@ export default function Home() {
                 </dl>
                 <div className="cta"><ContactButtons /></div>
               </div>
-              <div className="herocol">
-                <pre className="ascii" role="img" aria-label="ASCII art of a ringed planet among stars">{planet}</pre>
+              <div className="herocol" role="img" aria-label="ASCII art of a ringed planet among stars">
+                <pre className="ascii on-light">{planetLight}</pre>
+                <pre className="ascii on-dark">{planetDark}</pre>
               </div>
             </div>
           </div>
