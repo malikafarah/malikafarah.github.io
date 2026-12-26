@@ -12,7 +12,6 @@ const facts = [
 ];
 
 const highlights = [
-  ["Techfest 2026 finals", "Perfios x IIT Bombay"],
   ["President", "Women in Open Source, VIT-AP"],
 ];
 
