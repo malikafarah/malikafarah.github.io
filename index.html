@@ -22,15 +22,14 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=VT323&family=Instrument+Serif:ital@1&display=swap"
       rel="stylesheet"
     />
-    <script>
-      if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
-        document.documentElement.classList.add("js");
-    </script>
-    <style>
+<style>
       :root {
         --bg: #fff;
         --fg: #0a0a0a;
         --mid: #595959;
+        --dot: #595959;
+        --art-stroke: 0.6px;
+        --art-bg: #fff;
         --soft: #f1f1f1;
         --line: #0a0a0a;
         --sans: "Space Grotesk", system-ui, sans-serif;
@@ -47,6 +46,9 @@
           --bg: #0a0a0a;
           --fg: #f2f2f2;
           --mid: #a3a3a3;
+          --dot: #666;
+          --art-stroke: 0;
+          --art-bg: transparent;
           --soft: #171717;
           --line: #f2f2f2;
           color-scheme: dark;
@@ -56,6 +58,9 @@
         --bg: #0a0a0a;
         --fg: #f2f2f2;
         --mid: #a3a3a3;
+          --dot: #666;
+          --art-stroke: 0;
+          --art-bg: transparent;
         --soft: #171717;
         --line: #f2f2f2;
         color-scheme: dark;
@@ -64,9 +69,7 @@
         scroll-behavior: smooth;
         scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
       }
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         box-sizing: border-box;
       }
       body {
@@ -76,7 +79,7 @@
         font-family: var(--mono);
         font-size: 15px;
         line-height: 1.65;
-        background-image: radial-gradient(var(--mid) 0.6px, transparent 0.6px);
+        background-image: radial-gradient(var(--dot) 0.6px, transparent 0.6px);
         background-size: 22px 22px;
         background-position: 0 0;
       }
@@ -99,9 +102,7 @@
       section {
         padding: 88px 0 40px;
       }
-      h1,
-      h2,
-      h3 {
+      h1, h2, h3 {
         font-family: var(--sans);
         margin: 0;
         line-height: 1.05;
@@ -122,11 +123,6 @@
         font-style: italic;
         font-weight: 400;
       }
-      .dots {
-        border: 0;
-        border-top: 2px dotted var(--mid);
-        margin: 18px 0;
-      }
       :focus-visible {
         outline: 3px solid var(--fg);
         outline-offset: 3px;
@@ -143,7 +139,6 @@
       .skip:focus {
         left: 8px;
       }
-      /* nav */
       nav {
         position: sticky;
         top: env(safe-area-inset-top, 0px);
@@ -170,8 +165,7 @@
         flex-wrap: wrap;
         align-items: center;
       }
-      .links a,
-      .links button {
+      .links a, .links button {
         font: inherit;
         font-size: 12px;
         text-transform: uppercase;
@@ -183,14 +177,11 @@
         color: inherit;
         cursor: pointer;
       }
-      .links a:hover,
-      .links button:hover,
-      .links a.on {
+      .links a:hover, .links button:hover {
         border-color: var(--line);
         background: var(--fg);
         color: var(--bg);
       }
-      /* buttons */
       .btn {
         display: inline-block;
         font: 700 13px var(--mono);
@@ -221,7 +212,6 @@
         background: var(--bg);
         color: var(--fg);
       }
-      /* hero */
       .hero {
         padding-top: 56px;
       }
@@ -230,27 +220,6 @@
         grid-template-columns: 1.25fr 0.75fr;
         gap: 34px;
         align-items: center;
-      }
-      .status {
-        display: inline-flex;
-        gap: 8px;
-        align-items: center;
-        border: 1px solid var(--line);
-        padding: 3px 10px;
-        font-size: 12px;
-        background: var(--bg);
-      }
-      .dot {
-        width: 9px;
-        height: 9px;
-        background: var(--fg);
-        border-radius: 50%;
-        animation: blink 1.4s steps(2) infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0.15;
-        }
       }
       .hero h1 {
         font-size: clamp(46px, 9vw, 104px);
@@ -267,14 +236,6 @@
         font-size: 26px;
         min-height: 1.4em;
       }
-      .cur {
-        display: inline-block;
-        width: 0.55em;
-        height: 1em;
-        background: var(--fg);
-        vertical-align: -0.12em;
-        animation: blink 1s steps(2) infinite;
-      }
       .cta {
         display: flex;
         gap: 16px;
@@ -288,38 +249,11 @@
         overflow-x: auto;
         animation: float 4s ease-in-out infinite;
       }
-      .screen {
-        border: 2px solid var(--line);
-        background: var(--bg);
-        box-shadow: 6px 6px 0 var(--line);
-        padding: 6px;
-      }
       @keyframes float {
         50% {
           transform: translateY(-6px);
         }
       }
-      .marq {
-        border-block: 2px solid var(--line);
-        background: var(--fg);
-        color: var(--bg);
-        overflow: hidden;
-        white-space: nowrap;
-        margin-top: 56px;
-        font-family: var(--pix);
-        font-size: 22px;
-      }
-      .marq div {
-        display: inline-block;
-        padding: 4px 0;
-        animation: mq 28s linear infinite;
-      }
-      @keyframes mq {
-        to {
-          transform: translateX(-50%);
-        }
-      }
-      /* window */
       .win {
         border: 2px solid var(--line);
         background: var(--bg);
@@ -352,43 +286,6 @@
       .body {
         padding: 18px;
       }
-      /* about */
-      .about {
-        display: grid;
-        grid-template-columns: 0.8fr 1.2fr;
-        gap: 28px;
-      }
-      .card dl {
-        margin: 0;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 6px 14px;
-        font-size: 14px;
-      }
-      .card dt {
-        color: var(--mid);
-      }
-      .card dd {
-        margin: 0;
-      }
-      .note {
-        font-family: var(--serif);
-        font-style: italic;
-        font-size: 22px;
-        color: var(--mid);
-        transform: rotate(-2deg);
-        display: inline-block;
-        margin-top: 10px;
-      }
-      .lbl {
-        font-family: var(--pix);
-        font-size: 20px;
-        background: var(--fg);
-        color: var(--bg);
-        padding: 0 8px;
-        display: inline-block;
-        margin: 16px 0 6px;
-      }
       .chips {
         display: flex;
         flex-wrap: wrap;
@@ -403,7 +300,6 @@
         font-size: 13px;
         background: var(--bg);
       }
-      /* skills */
       .skills {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -433,40 +329,15 @@
         content: "> ";
         font-family: var(--pix);
       }
-      /* projects */
       .projects {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
         gap: 30px;
         margin-top: 28px;
       }
-      .p1 {
-        grid-column: 1/8;
-      }
-      .p2 {
-        grid-column: 6/13;
-        margin-top: -10px;
-      }
-      .p3 {
-        grid-column: 2/9;
-      }
       .proj h3 {
         font-size: 26px;
         margin-bottom: 8px;
-      }
-      .reveal {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s;
-        font-size: 14px;
-        color: var(--mid);
-      }
-      .proj:hover .reveal,
-      .proj:focus-within .reveal {
-        max-height: 160px;
-      }
-      .reveal p {
-        margin: 10px 0 0;
       }
       .pl {
         display: flex;
@@ -475,13 +346,6 @@
         font-weight: 700;
         font-size: 13px;
       }
-      .sep {
-        color: var(--mid);
-        font-size: 12px;
-        overflow: hidden;
-        white-space: nowrap;
-      }
-      /* github + blog */
       .stats {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -502,224 +366,11 @@
         text-transform: uppercase;
         letter-spacing: 0.06em;
       }
-      .heat-wrap {
-        overflow-x: auto;
-        padding-bottom: 8px;
-      }
-      .heat {
-        display: grid;
-        grid-template-rows: repeat(7, 12px);
-        grid-auto-flow: column;
-        grid-auto-columns: 12px;
-        gap: 3px;
-        width: max-content;
-      }
-      .heat i,
-      .legend i {
-        display: block;
-        width: 12px;
-        height: 12px;
-        border: 1px solid var(--mid);
-        background: var(--bg);
-      }
-      .legend i {
-        display: inline-block;
-      }
-      .heat i.l1,
-      .legend i.l1 {
-        background: color-mix(in srgb, var(--fg) 25%, var(--bg));
-      }
-      .heat i.l2,
-      .legend i.l2 {
-        background: color-mix(in srgb, var(--fg) 50%, var(--bg));
-      }
-      .heat i.l3,
-      .legend i.l3 {
-        background: color-mix(in srgb, var(--fg) 75%, var(--bg));
-      }
-      .heat i.l4,
-      .legend i.l4 {
-        background: var(--fg);
-      }
-      .heat i.f {
-        visibility: hidden;
-      }
-      .legend {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 12px;
-        color: var(--mid);
-        margin-top: 8px;
-        flex-wrap: wrap;
-      }
-      .prs {
-        list-style: none;
-        padding: 0;
-        margin: 10px 0 0;
-      }
-      .prs li {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        align-items: center;
-        padding: 8px 0;
-        border-bottom: 1px dotted var(--mid);
-        font-size: 14px;
-      }
-      .prs .st {
-        font-family: var(--pix);
-        font-size: 18px;
-        border: 1px solid var(--line);
-        padding: 0 8px;
-      }
-      .posts {
-        margin-top: 24px;
-        border-top: 2px solid var(--line);
-      }
-      .post {
-        display: grid;
-        grid-template-columns: 110px 1fr auto;
-        gap: 18px;
-        align-items: start;
-        padding: 18px 10px;
-        border-bottom: 2px dotted var(--mid);
-        text-decoration: none;
-        color: var(--fg);
-        transition:
-          background 0.15s,
-          color 0.15s;
-      }
-      .post time {
-        font-family: var(--pix);
-        font-size: 20px;
-        color: var(--mid);
-      }
-      .post h3 {
-        font-size: 22px;
-        margin-bottom: 4px;
-      }
-      .post p {
-        margin: 0;
-        font-size: 14px;
-        color: var(--mid);
-      }
-      .pt {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-      }
-      .pt span {
-        border: 1px solid currentColor;
-        padding: 0 8px;
-        font-size: 12px;
-      }
-      .post > span {
-        font-family: var(--pix);
-        font-size: 20px;
-      }
-      a.post:hover,
-      a.post:focus-visible {
-        background: var(--fg);
-        color: var(--bg);
-      }
-      a.post:hover time,
-      a.post:hover p,
-      a.post:focus-visible time,
-      a.post:focus-visible p {
-        color: var(--bg);
-      }
-      @media (max-width: 820px) {
-        .post {
-          grid-template-columns: 1fr;
-          gap: 6px;
-        }
-      }
-      /* scroll animations */
-      #prog {
-        position: fixed;
-        top: env(safe-area-inset-top, 0px);
-        left: 0;
-        height: 3px;
-        width: 0;
-        background: var(--fg);
-        z-index: 70;
-        pointer-events: none;
-      }
-      .js .rv {
-        --tx: 0px;
-        --ty: 26px;
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty));
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
-      }
-      .js .rl.rv {
-        --tx: -28px;
-        --ty: 16px;
-      }
-      .js .rr.rv {
-        --tx: 28px;
-        --ty: 16px;
-      }
-      .js .rv.in {
-        --tx: 0px;
-        --ty: 0px;
-        opacity: 1;
-      }
-      /* hero photo */
       .herocol {
         display: flex;
         flex-direction: column;
         align-items: center;
       }
-      .photo {
-        margin: 0 0 30px;
-        width: 100%;
-        max-width: 320px;
-        transform: rotate(1.5deg);
-      }
-      .ph {
-        aspect-ratio: 4/5;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background-color: var(--soft);
-        background-image: radial-gradient(var(--mid) 0.6px, transparent 0.6px);
-        background-size: 10px 10px;
-      }
-      .ph img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.05);
-      }
-      .ph-empty {
-        text-align: center;
-        color: var(--mid);
-        font-size: 13px;
-        padding: 10px;
-      }
-      .photo figcaption {
-        font-family: var(--pix);
-        font-size: 19px;
-        padding: 4px 10px;
-        border-top: 2px solid var(--line);
-        text-align: center;
-      }
-      .herocol .screen {
-        width: 100%;
-        max-width: 320px;
-      }
-      @media (max-width: 820px) {
-        .photo {
-          max-width: 260px;
-        }
-      }
-      /* log */
       .log {
         list-style: none;
         margin: 28px 0 0;
@@ -752,7 +403,6 @@
         font-size: 20px;
         margin: 0 0 4px;
       }
-      /* contact */
       .contact {
         text-align: center;
       }
@@ -781,48 +431,8 @@
         font-size: 20px;
         background: var(--bg);
       }
-      .spark {
-        position: absolute;
-        font-family: var(--pix);
-        pointer-events: none;
-        color: var(--mid);
-        animation: float 5s ease-in-out infinite;
-      }
-      #cur {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 18px;
-        height: 18px;
-        border: 2px solid var(--fg);
-        pointer-events: none;
-        z-index: 200;
-        mix-blend-mode: difference;
-        background: #fff;
-        transform: translate(-100px, -100px);
-        transition:
-          width 0.15s,
-          height 0.15s;
-      }
-      #cur.big {
-        width: 34px;
-        height: 34px;
-      }
-      @media (hover: none), (pointer: coarse) {
-        #cur {
-          display: none;
-        }
-      }
-      @media (min-width: 821px) and (hover: hover) {
-        body.cc,
-        body.cc a,
-        body.cc button {
-          cursor: none;
-        }
-      }
       @media (max-width: 820px) {
-        .grid2,
-        .about {
+        .grid2 {
           grid-template-columns: 1fr;
         }
         .projects {
@@ -830,12 +440,6 @@
         }
         .proj {
           margin: 0 0 28px !important;
-        }
-        .reveal {
-          max-height: none;
-        }
-        .hide-m {
-          display: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -846,791 +450,150 @@
         html {
           scroll-behavior: auto;
         }
-        .marq div {
-          white-space: normal;
-        }
       }
+    
+      body { font-size:16px; }
+      section { padding:64px 0 32px; }
+      .hero { padding-top:40px; }
+      .hero h1 { font-size:clamp(44px,7.5vw,84px); margin-top:0; }
+      .hero .grid2 { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); }
+      .links a, .links button { font-size:14px; min-height:44px; display:inline-flex; align-items:center; }
+      .facts { display:grid; grid-template-columns:auto 1fr; gap:4px 18px; margin:18px 0 0; }
+      .facts dt { color:var(--mid); }
+      .facts dd { margin:0; }
+      .ascii { font-size:12px; overflow:visible; animation:none; }
+      .herocol .ascii { font-size:clamp(8px,1vw,11px); -webkit-text-stroke:var(--art-stroke) currentColor; background:var(--art-bg); }
+      .stats { margin:44px 0 0; gap:16px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+      .stat { background:var(--bg); padding:12px 16px; }
+      .stat b { font-size:21px; }
+      .stat span { font-size:14px; text-transform:none; letter-spacing:0; }
+      .projects { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .proj p { margin:0 0 12px; }
+      .proj .role { color:var(--mid); font-size:14px; }
+      .pl { flex-wrap:wrap; gap:4px 18px; font-size:15px; }
+      .pl a { padding:8px 0; }
+      .chips li { font-size:14px; }
+      .log p { margin:0; }
+      .contact .ascii { font-size:16px; }
+      @media (max-width:820px) {
+        .hero .grid2 { grid-template-columns:minmax(0,1fr); }
+        .herocol { align-items:flex-start; }
+        .herocol .ascii { font-size:clamp(8px,2.6vw,11px); }
+      }
+      @media (max-width:520px) { nav { position:static; } nav .wrap { padding-block:6px; gap:0; } .links { gap:0; margin-left:-5px; } .links a, .links button { font-size:12.5px; letter-spacing:0; padding:4px 5px; } }
     </style>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div id="cur" aria-hidden="true"></div>
-    <div id="prog" aria-hidden="true"></div>
-    <nav aria-label="Main">
-      <div class="wrap">
-        <a class="logo" href="#top">~/malika_</a>
-        <div class="links">
-          <a href="#about">about</a><a href="#skills">skills</a
-          ><a href="#projects">projects</a><a href="#github">github</a
-          ><a href="#blog">blog</a><a href="#log">log</a
-          ><a href="#contact">contact</a>
-          <button
-            id="theme"
-            type="button"
-            aria-label="Toggle light and dark mode"
-          >
-            [ ◐ ]
-          </button>
-        </div>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">~/malika_</a>
+  <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch between light and dark">[ ◐ ]</button></div>
+</div></nav>
+<main id="main">
+  <section class="hero" id="top"><div class="wrap">
+    <div class="grid2">
+      <div>
+        <h1>Malika Farah <span class="serif">Shaik ✦</span></h1>
+        <div class="type">CS student. I like building the backend.</div>
+        <p>I build backend and full-stack projects, take part in hackathons, and lead our campus open source community.</p>
+        <dl class="facts"><dt>studying</dt><dd>B.Tech in Computer Science, VIT-AP</dd><dt>based in</dt><dd>Amaravati, India</dd></dl>
+        <div class="cta"><a class="btn dark" href="https://www.linkedin.com/in/malika-farah-723077332/">LinkedIn</a><a class="btn" href="https://github.com/malikafarah">GitHub</a></div>
       </div>
-    </nav>
+      <div class="herocol">
+        <pre class="ascii" role="img" aria-label="ASCII art of a ringed planet among stars">                                        +
+      *
+                                               .
 
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="wrap">
-          <div class="grid2">
-            <div>
-              <span class="status"
-                ><span class="dot"></span>SYSTEM STATUS: ACTIVE</span
-              >
-              <h1>Malika Farah <span class="serif">Shaik ✦</span></h1>
-              <p class="type" aria-live="off">
-                <span id="tw"></span
-                ><span class="cur" aria-hidden="true"></span>
-              </p>
-              <p style="max-width: 52ch">
-                Computer Science student and aspiring software developer. I like
-                backend puzzles, open source, and building tech that actually
-                helps people. Welcome to my little corner of the internet.
-              </p>
-              <div class="cta">
-                <a class="btn dark" href="#projects">EXPLORE MY WORK</a
-                ><a class="btn" href="#contact">SAY HELLO</a>
-              </div>
-            </div>
-            <div class="herocol">
-              <figure class="win photo" id="photo">
-                <div class="bar">
-                  <span>me.jpg</span
-                  ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-                </div>
-                <div class="ph">
-                  <div class="ph-empty">
-                    <pre
-                      class="ascii"
-                      style="animation: none"
-                      aria-hidden="true"
-                    >
-  .-------.
-  |  ^_^  |
-  |  /|\  |
-  '-------'</pre
-                    >
-                    <span>your photo goes here</span>
-                  </div>
-                </div>
-                <figcaption>me, circa now ✦</figcaption>
-              </figure>
-              <div
-                class="screen"
-                role="img"
-                aria-label="ASCII art of a retro computer with a cat"
-              >
-                <pre class="ascii" aria-hidden="true">
-  .----------------.
-  | .------------. |
-  | | &gt; hello_    | |
-  | | /\_/\  ✦   | |
-  | |( o.o )     | |
-  | | &gt; ^ &lt;  ♥   | |
-  | '------------' |
-  '--.__________.--'
-     /_ _ _ _ _\
-    /_ _ _ _ _ _\
-  ✧  loading.....  ✧</pre
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="marq" aria-hidden="true">
-          <div>
-            ★ CURRENTLY CODING... ★ OPEN SOURCE ♥ ★ BACKEND BRAIN ★ BEST VIEWED
-            WITH GOOD VIBES ★ NOW LOADING CURIOSITY ★ CURRENTLY CODING... ★ OPEN
-            SOURCE ♥ ★ BACKEND BRAIN ★ BEST VIEWED WITH GOOD VIBES ★ NOW LOADING
-            CURIOSITY ★
-          </div>
-        </div>
-      </section>
+                        %%%##*++
+           .        @@@@@%%##***++=-
+                 @@@@@@%%%%#####***+=-:      ---------
+                %@@@@@@@@%%%%%%##**+=-:.-==========---
+               %%@@@@@@@@@@@%%##*++=-::..     ===---
+   .          %%@@@@@@@@@@%%##**+==--::.::  ===--
+             #@@@@@@@@@%%##***+++===---   ==--
+             %%@@@%%%%###******+++==  ==--
+             *#############****+  ==--   ..
+          --=++****#######**  ==--   ......
+       --===  ++**####   ==--   :......:::           .
+    ---===        ====--   -:::...:::::::
+  ---==========---    --::::::::::::::::
+  ---------      ...:::::::::::::::::..
+                    ::::::::::::....              *
+                        :::.....
+    +
 
-      <section id="about">
-        <div class="wrap">
-          <span class="tag">// 01 about.txt</span>
-          <h2>About <span class="serif">me</span></h2>
-          <div class="about">
-            <div class="win card">
-              <div class="bar">
-                <span>profile.exe</span
-                ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-              </div>
-              <div class="body">
-                <pre
-                  class="ascii"
-                  style="animation: none; margin-bottom: 12px"
-                  aria-hidden="true"
-                >
- (\_/)
- (•ᴗ•)  *
- / &gt;♥</pre
-                >
-                <dl>
-                  <dt>name</dt>
-                  <dd>Malika Farah Shaik</dd>
-                  <dt>studying</dt>
-                  <dd>B.Tech CSE, VIT-AP</dd>
-                  <dt>based in</dt>
-                  <dd>Amaravati, India</dd>
-                  <dt>cgpa</dt>
-                  <dd>9.40</dd>
-                  <dt>mood</dt>
-                  <dd>caffeinated &amp; curious</dd>
-                </dl>
-                <span class="note">(hi!! ✦)</span>
-              </div>
-            </div>
-            <div>
-              <p>
-                I’m a second-year-ish CS student who loves figuring out how
-                things work under the hood. Most of my happiest hours are spent
-                untangling a tricky problem, shipping a small feature, or
-                helping someone else get their first pull request merged.
-              </p>
-              <p>
-                I lean toward projects with a purpose: assistive technology,
-                sustainable engineering and tools that make learning computer
-                science a little kinder.
-              </p>
-              <span class="lbl">MY INTERESTS</span>
-              <ul class="chips">
-                <li>software development</li>
-                <li>backend engineering</li>
-                <li>problem-solving</li>
-                <li>new technologies</li>
-                <li>open source</li>
-              </ul>
-              <span class="lbl">CURRENTLY LEARNING</span>
-              <ul class="chips">
-                <li>Hedera / distributed ledgers</li>
-                <li>cloud on AWS &amp; GCP</li>
-                <li>system design</li>
-              </ul>
-              <span class="lbl">FAVOURITE TOOLS</span>
-              <ul class="chips">
-                <li>Git &amp; GitHub</li>
-                <li>Docker</li>
-                <li>VS Code</li>
-                <li>a good terminal</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+          .                                .
+</pre>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Techfest 2026 finals</b><span>Perfios x IIT Bombay</span></div>
+      <div class="stat"><b>President</b><span>Women in Open Source, VIT-AP</span></div>
+      <div class="stat"><b>Top 2% in India</b><span>NPTEL, DSA using Java</span></div>
+    </div>
+  </div></section>
 
-      <section id="skills">
-        <div class="wrap">
-          <span class="tag">// 02 skills.sh</span>
-          <h2>Skills &amp; <span class="serif">tech</span></h2>
-          <p style="color: var(--mid)">$ ls ~/toolbox --all</p>
-          <div class="skills">
-            <div class="skill">
-              <h3>Languages</h3>
-              <ul class="chips">
-                <li>Java</li>
-                <li>Python</li>
-                <li>C++</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Frontend</h3>
-              <ul class="chips">
-                <li>React</li>
-                <li>HTML/CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Backend</h3>
-              <ul class="chips">
-                <li>Node.js</li>
-                <li>Java</li>
-                <li>Python</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Databases</h3>
-              <ul class="chips">
-                <li>SQL</li>
-              </ul>
-            </div>
-            <div class="skill">
-              <h3>Dev Tools</h3>
-              <ul class="chips">
-                <li>Git/GitHub</li>
-                <li>Docker</li>
-                <li>AWS</li>
-                <li>GCP</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+  <section id="projects"><div class="wrap">
+    <div class="tag">~/projects</div><h2>Selected <span class="serif">work</span></h2>
+    <div class="projects">
+      <article class="win proj"><div class="bar"><span>cybersentinel.app</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="body"><h3>CyberSentinel</h3><p class="role">Hackathon team, Smart India Hackathon</p><p>Forecasts where stolen money may be withdrawn and shows those places on a map, so responders can act earlier.</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>MongoDB</li></ul>
+          <div class="pl"><a href="https://github.com/malikafarah/CyberSentinel">CyberSentinel code</a></div></div>
+      </article>
+      <article class="win proj"><div class="bar"><span>warrant.app</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="body"><h3>Warrant</h3><p class="role">Team of three, Perfios x IIT Bombay Techfest finals</p><p>Checks whether a payment made by an AI agent is one the customer agreed to, then allows, holds or blocks it.</p>
+          <ul class="chips"><li>Python</li></ul>
+          <div class="pl"><a href="https://warrent.ml.run">Warrant live demo</a><a href="https://github.com/malikafarah/warrent">Warrant code</a></div></div>
+      </article>
+      <article class="win proj"><div class="bar"><span>appenddb.jar</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="body"><h3>AppendDB</h3><p class="role">Solo project</p><p>A key-value database that can rebuild its data after a crash. It has a web app, a console and a TCP server.</p>
+          <ul class="chips"><li>Java</li><li>Spring Boot</li></ul>
+          <div class="pl"><a href="https://github.com/malikafarah/AppendDB">AppendDB code</a></div></div>
+      </article>
+      <article class="win proj"><div class="bar"><span>campus_events.sys</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="body"><h3>Campus events system</h3><p class="role">Full-stack web app</p><p>Takes a campus event from proposal to approval, equipment and registration, with separate access for five kinds of user.</p>
+          <ul class="chips"><li>TypeScript</li><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+          <div class="pl"><a href="https://github.com/malikafarah/CampusEventManagementSystem">Campus events code</a></div></div>
+      </article>
+    </div>
+  </div></section>
 
-      <section id="projects">
-        <div class="wrap">
-          <span class="tag">// 03 projects/</span>
-          <h2>Selected <span class="serif">work</span></h2>
-          <p style="color: var(--mid)">
-            hover or focus a window to peek inside ↴
-          </p>
-          <div class="projects">
-            <article class="win proj p1" tabindex="0">
-              <div class="bar">
-                <span>cybersentinel.app</span
-                ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-              </div>
-              <div class="body">
-                <h3>CyberSentinel</h3>
-                <p>
-                  AI-powered cybercrime threat forecasting with a GIS-based
-                  interdiction view, built for Smart India Hackathon.
-                </p>
-                <ul class="chips">
-                  <li>Python</li>
-                  <li>AI/ML</li>
-                  <li>GIS</li>
-                </ul>
-                <div class="reveal">
-                  <p>
-                    &gt; predicts where threats may emerge and maps them so
-                    responders can act earlier. SIH problem statement SIH26184.
-                  </p>
-                </div>
-                <div class="pl">
-                  <a href="#" data-link="cybersentinel-github">[GitHub]</a
-                  ><a href="#" data-link="cybersentinel-demo">[Demo]</a>
-                </div>
-              </div>
-            </article>
-            <article class="win proj p2" tabindex="0">
-              <div class="bar">
-                <span>fairlens_ai.exe</span
-                ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-              </div>
-              <div class="body">
-                <h3>FairLens AI</h3>
-                <p>
-                  A fairness-focused AI project created for the Google Developer
-                  Groups Solution Challenge.
-                </p>
-                <ul class="chips">
-                  <li>AI</li>
-                  <li>Python</li>
-                  <li>GCP</li>
-                </ul>
-                <div class="reveal">
-                  <p>
-                    &gt; built around the idea that technology should be fair to
-                    everyone it touches.
-                  </p>
-                </div>
-                <div class="pl">
-                  <a href="#" data-link="fairlens-github">[GitHub]</a
-                  ><a href="#" data-link="fairlens-demo">[Demo]</a>
-                </div>
-              </div>
-            </article>
-            <article class="win proj p3" tabindex="0">
-              <div class="bar">
-                <span>cems.sys</span
-                ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-              </div>
-              <div class="body">
-                <h3>Campus Event Management System</h3>
-                <p>
-                  A platform to create, discover and manage campus events in one
-                  place.
-                </p>
-                <ul class="chips">
-                  <li>React</li>
-                  <li>Node.js</li>
-                  <li>SQL</li>
-                </ul>
-                <div class="reveal">
-                  <p>
-                    &gt; CEMS keeps clubs, organisers and students on the same
-                    page, minus the chaos of scattered group chats.
-                  </p>
-                </div>
-                <div class="pl">
-                  <a href="#" data-link="cems-github">[GitHub]</a
-                  ><a href="#" data-link="cems-demo">[Demo]</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="sep" aria-hidden="true">
-            +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-          </div>
-        </div>
-      </section>
+  <section id="experience"><div class="wrap">
+    <div class="tag">~/experience</div><h2>Experience & <span class="serif">achievements</span></h2>
+    <ol class="log">
+      <li><time>Jul 2026 to now</time><h3>President, Women in Open Source</h3><p>I lead VIT-AP’s open source community, and I love helping someone get their first pull request merged.</p></li>
+      <li><time>Jun 2026</time><h3>Hedera Certified Developer</h3><p>Associate and Foundation certifications.</p></li>
+      <li><time>Dec 2025</time><h3>Top 2% in India, DSA using Java</h3><p>NPTEL.</p></li>
+      <li><time>Sep 2024 to now</time><h3>B.Tech in Computer Science, VIT-AP</h3><p>CGPA 9.40.</p></li>
+    </ol>
+  </div></section>
 
-      <section id="github">
-        <div class="wrap">
-          <span class="tag">// 04 github.log</span>
-          <h2>GitHub <span class="serif">contributions</span></h2>
-          <div class="win">
-            <div class="bar">
-              <span>contributions.exe</span
-              ><span class="ctl" aria-hidden="true"><i></i><i></i></span>
-            </div>
-            <div class="body">
-              <div class="stats" id="stats"></div>
-              <div class="heat-wrap">
-                <div
-                  class="heat"
-                  id="heat"
-                  role="img"
-                  aria-label="GitHub contribution heatmap for the past year"
-                ></div>
-              </div>
-              <div class="legend" aria-hidden="true">
-                less <i></i><i class="l1"></i><i class="l2"></i
-                ><i class="l3"></i><i class="l4"></i> more
-                <span id="samp"></span>
-              </div>
-              <hr class="dots" />
-              <h3 style="font-size: 20px">Open source log</h3>
-              <ul class="prs" id="prs"></ul>
-            </div>
-          </div>
-        </div>
-      </section>
+  <section id="skills"><div class="wrap">
+    <div class="tag">~/skills</div><h2>Skills & <span class="serif">tech</span></h2>
+    <div class="skills">
+      <div class="skill"><h3>Languages</h3><ul class="chips"><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>SQL</li></ul></div>
+      <div class="skill"><h3>Backend</h3><ul class="chips"><li>Spring Boot</li><li>Node.js</li><li>FastAPI</li></ul></div>
+      <div class="skill"><h3>Frontend</h3><ul class="chips"><li>React</li><li>HTML</li><li>CSS</li></ul></div>
+      <div class="skill"><h3>Tools</h3><ul class="chips"><li>Git</li><li>Docker</li><li>AWS</li><li>GCP</li></ul></div>
+    </div>
+  </div></section>
 
-      <section id="blog">
-        <div class="wrap">
-          <span class="tag">// 05 blog/</span>
-          <h2>Technical <span class="serif">blog</span></h2>
-          <p style="color: var(--mid)">
-            $ cat ~/notes/* &nbsp;(things I build, break and finally understand)
-          </p>
-          <div class="posts" id="posts"></div>
-        </div>
-      </section>
-
-      <section id="log">
-        <div class="wrap">
-          <span class="tag">// 06 system.log</span>
-          <h2>Experience &amp; <span class="serif">achievements</span></h2>
-          <ol class="log">
-            <li>
-              <time>JUL 2026 → NOW</time>
-              <h3>President, Women in Open Source (WiOS)</h3>
-              <p>
-                Leading VIT-AP’s open source community. Previously part of the
-                Design department, shaping how WiOS looks and feels.
-              </p>
-            </li>
-            <li>
-              <time>JUN 2026</time>
-              <h3>Hedera Certified Developer Associate &amp; Foundation</h3>
-              <p>Two certifications on building with the Hedera network.</p>
-            </li>
-            <li>
-              <time>DEC 2025</time>
-              <h3>NPTEL: DSA using Java, Top 2%</h3>
-              <p>Ranked in the top 2% nationally.</p>
-            </li>
-            <li>
-              <time>HACKATHONS</time>
-              <h3>Smart India Hackathon &amp; GDG Solution Challenge</h3>
-              <p>Built CyberSentinel and FairLens AI with teammates.</p>
-            </li>
-            <li>
-              <time>SEP 2024 → NOW</time>
-              <h3>B.Tech CSE at VIT-AP</h3>
-              <p>
-                CGPA 9.40, with project-based engineering clinics along the way.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="contact" class="contact">
-        <div class="wrap">
-          <span class="tag">// 07 contact.html</span>
-          <h2>LET’S GET IN TOUCH &lt;3</h2>
-          <pre class="ascii" aria-hidden="true">
-  /\_/\   ✦
- ( ^.^ )  ~ hi!
-  &gt; ♥ &lt;</pre
-          >
-          <p>Got an idea, a bug, or a collab? My inbox is open.</p>
-          <div class="soc">
-            <a class="btn dark" id="mail" href="#">✉ EMAIL ME</a>
-            <a class="btn" id="gh" href="#" rel="noopener">GITHUB</a>
-            <a class="btn" id="li" href="#" rel="noopener">LINKEDIN</a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      MADE WITH &lt;3 AND A LITTLE BIT OF CHAOS ✦ © <span id="yr"></span>
-    </footer>
-
-    <script>
-      // ---- central config: edit these ----
-      var DATA = {
-        email: "your-email@example.com",
-        github: "https://github.com/malikafarah",
-        linkedin: "https://www.linkedin.com/in/your-profile",
-        projectLinks: {
-          "cybersentinel-github":
-            "https://github.com/malikafarah/CyberSentinel",
-          "cems-github":
-            "https://github.com/malikafarah/CampusEventManagementSystem",
-        },
-        phrases: [
-          "Hello, world!",
-          "CS student. Backend curious.",
-          "Making tiny corners of the web.",
-        ],
-        photo: "", // paste a data:image/jpeg;base64,... string here to show your photo in the hero
-        stats: { repos: "20", prs: "48", commits: "195", stars: "2" },
-        contributions: {
-          "2025-12-15": 3,
-          "2025-12-16": 2,
-          "2025-12-28": 3,
-          "2026-01-20": 2,
-          "2026-03-06": 1,
-          "2026-03-08": 41,
-          "2026-03-09": 1,
-          "2026-04-03": 6,
-          "2026-04-24": 1,
-          "2026-05-13": 3,
-          "2026-06-26": 1,
-          "2026-06-28": 1,
-          "2026-06-29": 2,
-          "2026-06-30": 2,
-          "2026-07-01": 1,
-          "2026-07-11": 4,
-          "2026-07-23": 2,
-          "2026-07-26": 4,
-          "2026-07-27": 4,
-          "2026-07-28": 1,
-          "2026-07-29": 1,
-          "2026-07-30": 5,
-          "2026-07-31": 1,
-          "2026-08-01": 1,
-          "2026-08-02": 1,
-          "2026-08-03": 2,
-          "2026-08-04": 9,
-          "2026-08-05": 4,
-          "2026-08-06": 3,
-          "2026-08-07": 1,
-          "2026-08-08": 1,
-          "2026-08-10": 2,
-          "2026-08-11": 1,
-          "2026-08-26": 6,
-          "2026-08-27": 7,
-          "2026-08-30": 15,
-          "2026-08-31": 4,
-          "2026-09-07": 1,
-          "2026-09-08": 21,
-          "2026-09-11": 3,
-          "2026-09-15": 1,
-          "2026-09-24": 2,
-          "2026-09-25": 8,
-          "2026-10-18": 1,
-          "2026-10-19": 2,
-          "2026-10-22": 1,
-          "2026-10-25": 1,
-          "2026-10-26": 5,
-        }, // snapshot taken Oct 31 2026; update by re-pasting dates and counts
-        prs: [], // [{repo:"org/repo",title:"Fix typo in docs",status:"MERGED",url:"https://..."}]
-        posts: [
-          // add url to make a post clickable
-          {
-            title: "How CyberSentinel forecasts cyber threats",
-            date: "DRAFT",
-            tags: ["AI", "GIS", "Python"],
-            blurb:
-              "A walkthrough of the ideas behind forecasting threats and mapping them for faster response.",
-            url: "",
-          },
-          {
-            title: "Hedera for beginners: what I learned",
-            date: "DRAFT",
-            tags: ["Hedera", "Web3"],
-            blurb:
-              "Notes from preparing for the Hedera developer certifications.",
-            url: "",
-          },
-          {
-            title: "Your first open source PR, minus the fear",
-            date: "DRAFT",
-            tags: ["Open Source", "Git"],
-            blurb: "A friendly guide from running WiOS at VIT-AP.",
-            url: "",
-          },
-        ],
-      };
-      // ------------------------------------
-      (function () {
-        var $ = function (s) {
-          return document.querySelector(s);
-        };
-        $("#mail").href =
-          "mailto:" +
-          DATA.email +
-          "?subject=" +
-          encodeURIComponent("Hello Malika!");
-        $("#gh").href = DATA.github;
-        $("#li").href = DATA.linkedin;
-        document.querySelectorAll("[data-link]").forEach(function (a) {
-          var u = DATA.projectLinks[a.dataset.link];
-          if (u) {
-            a.href = u;
-            a.target = "_blank";
-            a.rel = "noopener";
-          } else {
-            a.addEventListener("click", function (e) {
-              e.preventDefault();
-            });
-            a.title = "Link coming soon";
-          }
-        });
-        $("#yr").textContent = new Date().getFullYear();
-        // typewriter
-        var tw = $("#tw"),
-          pi = 0,
-          ci = 0,
-          del = false,
-          rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-        if (rm) {
-          tw.textContent = DATA.phrases[0];
-        } else {
-          (function tick() {
-            var p = DATA.phrases[pi];
-            ci += del ? -1 : 1;
-            tw.textContent = p.slice(0, ci);
-            var d = del ? 35 : 75;
-            if (!del && ci === p.length) {
-              del = true;
-              d = 1600;
-            } else if (del && ci === 0) {
-              del = false;
-              pi = (pi + 1) % DATA.phrases.length;
-              d = 400;
-            }
-            setTimeout(tick, d);
-          })();
-        }
-        // theme
-        var root = document.documentElement;
-        $("#theme").addEventListener("click", function () {
-          var dark = getComputedStyle(root).colorScheme === "dark";
-          root.setAttribute("data-theme", dark ? "light" : "dark");
-        });
-        // cursor
-        var c = $("#cur");
-        if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-          document.body.classList.add("cc");
-          addEventListener("mousemove", function (e) {
-            c.style.transform =
-              "translate(" + (e.clientX - 9) + "px," + (e.clientY - 9) + "px)";
-          });
-          document
-            .querySelectorAll("a,button,.skill,.proj")
-            .forEach(function (el) {
-              el.addEventListener("mouseenter", function () {
-                c.classList.add("big");
-              });
-              el.addEventListener("mouseleave", function () {
-                c.classList.remove("big");
-              });
-            });
-        }
-        // github + blog render
-        function mk(t, c, x) {
-          var e = document.createElement(t);
-          if (c) e.className = c;
-          if (x != null) e.textContent = x;
-          return e;
-        }
-        var sb = $("#stats");
-        [
-          ["repos", "REPOS"],
-          ["prs", "ACTIVE DAYS"],
-          ["commits", "CONTRIBUTIONS / YEAR"],
-          ["stars", "STARS"],
-        ].forEach(function (k) {
-          var d = mk("div", "stat");
-          d.appendChild(mk("b", 0, DATA.stats[k[0]]));
-          d.appendChild(mk("span", 0, k[1]));
-          sb.appendChild(d);
-        });
-        var heat = $("#heat"),
-          real = Object.keys(DATA.contributions).length > 0,
-          today = new Date();
-        today.setHours(0, 0, 0, 0);
-        var start = new Date(today);
-        start.setDate(start.getDate() - (52 * 7 + today.getDay()));
-        var seed = 7;
-        function rnd() {
-          seed = (seed * 9301 + 49297) % 233280;
-          return seed / 233280;
-        }
-        for (var i = 0; i < 53 * 7; i++) {
-          var d = new Date(start);
-          d.setDate(start.getDate() + i);
-          var cell = mk("i");
-          if (d > today) {
-            cell.className = "f";
-          } else {
-            var key =
-              d.getFullYear() +
-              "-" +
-              String(d.getMonth() + 1).padStart(2, "0") +
-              "-" +
-              String(d.getDate()).padStart(2, "0");
-            var n = real
-              ? DATA.contributions[key] || 0
-              : rnd() > 0.55
-                ? Math.floor(rnd() * 9)
-                : 0;
-            var lv = n === 0 ? 0 : n < 3 ? 1 : n < 5 ? 2 : n < 8 ? 3 : 4;
-            if (lv) cell.className = "l" + lv;
-            cell.title = real
-              ? n + " contributions on " + key
-              : "sample pattern";
-          }
-          heat.appendChild(cell);
-        }
-        $("#samp").textContent = real
-          ? ""
-          : " [ SAMPLE PATTERN: real data coming soon ]";
-        var pr = $("#prs");
-        if (!DATA.prs.length) {
-          pr.appendChild(
-            mk("li", 0, "> merged pull requests will show up here ✦"),
-          );
-        } else
-          DATA.prs.forEach(function (p) {
-            var li = mk("li");
-            li.appendChild(mk("span", "st", p.status));
-            var a = mk(p.url ? "a" : "span", 0, p.repo + ": " + p.title);
-            if (p.url) {
-              a.href = p.url;
-              a.target = "_blank";
-              a.rel = "noopener";
-            }
-            li.appendChild(a);
-            pr.appendChild(li);
-          });
-        var po = $("#posts");
-        DATA.posts.forEach(function (p) {
-          var el = mk(p.url ? "a" : "div", "post");
-          if (p.url) {
-            el.href = p.url;
-            el.target = "_blank";
-            el.rel = "noopener";
-          }
-          el.appendChild(mk("time", 0, p.date));
-          var m = mk("div");
-          m.appendChild(mk("h3", 0, p.title));
-          m.appendChild(mk("p", 0, p.blurb));
-          var t = mk("div", "pt");
-          p.tags.forEach(function (x) {
-            t.appendChild(mk("span", 0, x));
-          });
-          m.appendChild(t);
-          el.appendChild(m);
-          el.appendChild(mk("span", 0, p.url ? "READ →" : "SOON"));
-          po.appendChild(el);
-        });
-        // nav highlight
-        var ls = document.querySelectorAll(".links a[href^='#']");
-        var io = new IntersectionObserver(
-          function (es) {
-            es.forEach(function (e) {
-              if (e.isIntersecting) {
-                ls.forEach(function (a) {
-                  a.classList.toggle(
-                    "on",
-                    a.getAttribute("href") === "#" + e.target.id,
-                  );
-                });
-              }
-            });
-          },
-          { rootMargin: "-45% 0px -50% 0px" },
-        );
-        document.querySelectorAll("section[id]").forEach(function (s) {
-          io.observe(s);
-        });
-        if (DATA.photo) {
-          var phs = $("#photo .ph");
-          phs.textContent = "";
-          var pim = mk("img");
-          pim.src = DATA.photo;
-          pim.alt = "Portrait of Malika Farah Shaik";
-          phs.appendChild(pim);
-        }
-        // scroll progress
-        var pg = $("#prog"),
-          tk = false;
-        function pgUpdate() {
-          var h = document.documentElement.scrollHeight - innerHeight;
-          pg.style.width =
-            (h > 0 ? Math.min(100, (scrollY / h) * 100) : 0) + "%";
-          tk = false;
-        }
-        addEventListener(
-          "scroll",
-          function () {
-            if (!tk) {
-              tk = true;
-              requestAnimationFrame(pgUpdate);
-            }
-          },
-          { passive: true },
-        );
-        pgUpdate();
-        // reveal on scroll
-        if (document.documentElement.classList.contains("js")) {
-          var tg = document.querySelectorAll(
-            ".wrap>.tag,.wrap>h2,.wrap>p,.wrap>.win,.about>div,.skill,.proj,.stat,.post,.log li,.contact .ascii,.soc,.hero .grid2>*",
-          );
-          var ro = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var el = e.target;
-                el.classList.add("in");
-                ro.unobserve(el);
-                el.addEventListener("transitionend", function (ev) {
-                  if (ev.target !== el) return;
-                  el.classList.remove("rv", "rl", "rr", "in");
-                  el.style.transitionDelay = "";
-                });
-              });
-            },
-            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-          );
-          tg.forEach(function (el) {
-            el.classList.add("rv");
-            if (el.matches(".p1,.p3,.about>div:first-child"))
-              el.classList.add("rl");
-            else if (el.matches(".p2,.about>div:last-child"))
-              el.classList.add("rr");
-            var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-            el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
-            ro.observe(el);
-          });
-        }
-      })();
-    </script>
-  </body>
+  <section class="contact" id="contact"><div class="wrap">
+    <div class="tag">~/contact</div><h2>Let’s get in touch</h2>
+    <pre class="ascii" aria-hidden="true"> /\_/\
+( ^.^ )  hi!
+ &gt; ^ &lt;</pre>
+    <p>Hiring? I’d love to hear from you. LinkedIn is the best place to reach me.</p>
+    <div class="soc"><a class="btn dark" href="https://www.linkedin.com/in/malika-farah-723077332/">LinkedIn</a><a class="btn" href="https://github.com/malikafarah">GitHub</a></div>
+  </div></section>
+</main>
+<script>
+document.getElementById('theme').onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+};
+</script>
+</body>
 </html>
