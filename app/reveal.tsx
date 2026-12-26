@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const targets = "section:not(.hero) :is(.tag, h2, .proj, .log li, .skill, .contact .ascii, .contact p, .soc)";
+const targets = "section:not(.hero) :is(.tag, h2, .proj, .graph, .log li, .skill, .contact .ascii, .contact p, .soc)";
 
 // Plays each element's entrance once, when it scrolls into view. Elements are hidden
 // from here, not in the HTML, so the page is complete without JavaScript.

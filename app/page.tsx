@@ -1,4 +1,5 @@
 import { cat, planetDark, planetLight } from "./art";
+import GithubGraph from "./github-graph";
 import Reveal from "./reveal";
 import ThemeButton from "./theme-button";
 
@@ -161,6 +162,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <GithubGraph />
 
         <section id="experience">
           <div className="wrap">
