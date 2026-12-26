@@ -11,10 +11,6 @@ const facts = [
   ["based in", "Amaravati, India"],
 ];
 
-const highlights = [
-  ["President", "Women in Open Source, VIT-AP"],
-];
-
 const projects = [
   {
     file: "cybersentinel.app",
@@ -135,11 +131,6 @@ export default function Home() {
               <div className="herocol">
                 <pre className="ascii" role="img" aria-label="ASCII art of a ringed planet among stars">{planet}</pre>
               </div>
-            </div>
-            <div className="stats">
-              {highlights.map(([title, detail]) => (
-                <div className="stat" key={title}><b>{title}</b><span>{detail}</span></div>
-              ))}
             </div>
           </div>
         </section>

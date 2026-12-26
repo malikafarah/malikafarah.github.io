@@ -321,26 +321,6 @@ nav .wrap {
   font-weight: 700;
   font-size: 13px;
 }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.stat {
-  border: 1px dashed var(--line);
-  padding: 8px 12px;
-}
-.stat b {
-  display: block;
-  font: 700 28px var(--sans);
-}
-.stat span {
-  font-size: 12px;
-  color: var(--mid);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 .herocol {
   display: flex;
   flex-direction: column;
@@ -438,10 +418,6 @@ section { padding:64px 0 32px; }
 .facts dd { margin:0; }
 .ascii { font-size:12px; overflow:visible; animation:none; }
 .herocol .ascii { font-size:clamp(8px,1vw,11px); -webkit-text-stroke:var(--art-stroke) currentColor; background:var(--art-bg); }
-.stats { margin:44px 0 0; gap:16px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
-.stat { background:var(--bg); padding:12px 16px; }
-.stat b { font-size:21px; }
-.stat span { font-size:14px; text-transform:none; letter-spacing:0; }
 .projects { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .proj p { margin:0 0 12px; }
 .proj .role { color:var(--mid); font-size:14px; }
